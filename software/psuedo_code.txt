@@ -1,0 +1,13 @@
+north_angle = get_north();
+func find_difference(current_angle , target_angle){
+    return current_angle - target_angle;
+}
+func move_to_azimuth_angle(){
+    azimuth_angle = get_azimuth()
+    if(azimuth_angle >= 180 && azimuth_angle <= 360){
+        azimuth_angle = 180 - azimuth_angle
+
+    }
+    azimuth_angle = find_difference(current_angle , azimuth_angle)
+    drive stepper motor by azimuth_angle
+}
